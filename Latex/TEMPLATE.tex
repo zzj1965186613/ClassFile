@@ -1,0 +1,63 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{muon-lecture}
+
+\begin{document}
+
+% ---- 封面(无页码) ----
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+{\zihao{1}\heiti\bfseries 宇宙射线缪子探测器}\\[16pt]
+{\zihao{1}\heiti\bfseries 课\quad 程\quad 讲\quad 义}\\[30pt]
+{\zihao{3}\songti 产品课程讲义设计}\\[14pt]
+{\zihao{5}\songti 苗恩科技}\\[14pt]
+{\zihao{5}\songti 2026 年 6 月}
+\end{center}
+\clearpage
+
+% ---- 目录(罗马数字页码) ----
+\frontmatter
+\begin{center}
+{\zihao{3}\heiti\bfseries 目\quad\quad 录}
+\end{center}
+\vspace{12pt}
+\tableofcontents
+\clearpage
+
+% ---- 正文(阿拉伯数字页码) ----
+\mainmatter
+
+\section{章节标题}
+
+正文内容。
+
+\subsection{子标题}
+
+\begin{itemize}
+\item 要点一
+\item 要点二
+\end{itemize}
+
+% ---- 代码示例：用 lstlisting 包裹，不要裸写 ----
+\subsubsection{代码示例}
+\begin{lstlisting}[language=Python]
+# Python 代码直接写，无需转义 _ # % 等字符
+import pandas as pd
+df = pd.read_csv('data.txt')
+df.head()
+\end{lstlisting}
+
+% ---- 表格示例：用 tabularx 自适应宽度 ----
+\subsubsection{表格示例}
+{\small
+\begin{tabularx}{\textwidth}{|c|c|X|}
+\hline
+\textbf{列1} & \textbf{列2} & \textbf{列3（自动换行）} \\
+\hline
+内容 & 内容 & 较长的文字会自动换行，不会溢出页面 \\
+\hline
+\end{tabularx}
+}
+
+\end{document}

@@ -1,0 +1,373 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+% ---- CJK + 英文字体 ----
+\usepackage[UTF8,heading=true]{ctex}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+\setmainfont{Times New Roman}[BoldFont=Times New Roman Bold, ItalicFont=Times New Roman Italic]
+\setmonofont{Consolas}[BoldFont=Consolas Bold, ItalicFont=Consolas Italic]
+
+% ---- 页面: 上下2.54 左右3.17 ----
+\usepackage{geometry}
+\geometry{top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm}
+
+% ---- 1.5倍行距 ----
+\usepackage{setspace}
+\setstretch{1.5}
+
+% ---- 页脚页码(六号宋体居中) ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyfoot[C]{\zihao{6}\songti\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---- 标题格式 ----
+% 一级: 一、二、… 小四黑体加粗左对齐
+\ctexset{
+  section/format = \zihao{-4}\heiti\bfseries\raggedright,
+  section/number = {},
+  section/name = {},
+  section/aftername = {},
+  section/beforeskip = 12pt,
+  section/afterskip = 6pt,
+  subsection/format = \zihao{-4}\songti\raggedright,
+  subsection/number = {},
+  subsection/name = {},
+  subsection/aftername = {},
+  subsection/indent = 2\ccwd,
+  subsection/beforeskip = 6pt,
+  subsection/afterskip = 3pt,
+  subsubsection/format = \zihao{-4}\songti\raggedright,
+  subsubsection/number = {},
+  subsubsection/name = {},
+  subsubsection/aftername = {},
+  subsubsection/indent = 2\ccwd,
+  subsubsection/beforeskip = 6pt,
+  subsubsection/afterskip = 3pt,
+}
+
+% ---- 正文默认小四 ----
+\renewcommand\normalsize{\zihao{-4}}
+
+% ---- 代码块 ----
+\usepackage{listings,xcolor}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true, frame=single,
+  backgroundcolor=\color[gray]{0.96},
+  columns=fullflexible, keepspaces=true,
+  aboveskip=6pt, belowskip=6pt,
+}
+
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage[bookmarks=true,colorlinks,linkcolor=black]{hyperref}
+\usepackage{bookmark}
+
+% ---- 页码切换宏 ----
+\newcommand\frontmatter{\pagenumbering{roman}}
+\newcommand\mainmatter{\pagenumbering{arabic}}
+
+\begin{document}
+
+% ---- 封面(无页码) ----
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+{\zihao{1}\heiti\bfseries 宇宙射线缪子探测器}\\[16pt]
+{\zihao{1}\heiti\bfseries 课\quad 程\quad 讲\quad 义}\\[30pt]
+{\zihao{3}\songti 产品课程讲义设计}\\[14pt]
+{\zihao{5}\songti 苗恩科技}\\[14pt]
+{\zihao{5}\songti 2026 年 6 月}
+\end{center}
+\clearpage
+
+% ---- 目录(罗马数字页码) ----
+\frontmatter
+\begin{center}
+{\zihao{3}\heiti\bfseries 目\quad\quad 录}
+\end{center}
+\vspace{12pt}
+\tableofcontents
+\clearpage
+
+% ---- 正文(阿拉伯数字页码) ----
+\mainmatter
+
+\section{阶段一：Python 环境搭建与基础数据处理}
+\subsection{一、教学目标}
+\begin{itemize}
+\item 知识目标：了解 Python 在科学数据处理中的作用，理解表格数据的基本概念。
+\item 技能目标：完成 Python 安装、VS Code 配置、核心库安装；能用 Pandas 读取缪子探测器数据并做基础清洗与绘图。
+\item 应用目标：能独立完成一次"读取缪子数据 → 清洗异常 → 绘图展示"的完整流程。
+\end{itemize}
+\subsection{二、适用对象与时长}
+\begin{itemize}
+\item 适用对象：零 Python 基础的高中生/本科生/教师。
+\item 建议课时：2 课时（90-120 分钟）。
+\item 前置要求：有基本电脑操作能力即可，无需编程经验。
+\end{itemize}
+\subsection{三、Python 下载与安装（约 20 分钟）}
+\subsubsection{3.1 下载 Python}
+\begin{itemize}
+\item 访问官网：https://www.python.org/downloads/
+\item 点击"Download Python 3.x.x"按钮，下载最新稳定版安装包。
+\item 注意：安装时务必勾选"Add Python to PATH"。
+\end{itemize}
+\subsubsection{3.2 安装步骤}
+\begin{enumerate}
+\item 双击下载的安装包。
+\item 勾选底部的"Add python.exe to PATH"（非常重要！）。
+\item 点击"Install Now"，等待安装完成。
+\item 验证安装：打开命令提示符（Win+R 输入 cmd 回车），输入：
+\begin{lstlisting}[language=bash]
+python --version
+\end{lstlisting}
+如果显示"Python 3.x.x"，说明安装成功。
+\end{enumerate}
+\subsubsection{3.3 安装 VS Code 编辑器}
+\begin{itemize}
+\item 访问：https://code.visualstudio.com/
+\item 下载并安装 VS Code。
+\item 打开 VS Code，点击左侧扩展图标（Ctrl+Shift+X），搜索并安装"Python"扩展（Microsoft 提供）。
+\end{itemize}
+\subsection{四、安装 Python 科学计算库（约 10 分钟）}
+\subsubsection{4.1 打开命令提示符（cmd），执行：}
+pip install pandas numpy matplotlib scipy
+\subsubsection{4.2 各库的作用：}
+\begin{itemize}
+\item pandas：表格数据读取、清洗、筛选、统计（Python 版 Excel）。
+\item numpy：数值计算，提供数组运算和数学函数。
+\item matplotlib：绑图库，画折线图、散点图、直方图等。
+\item scipy：科学计算库，提供统计分布拟合等功能。
+\end{itemize}
+\subsubsection{4.3 验证安装：}
+\begin{lstlisting}[language=bash]
+python -c "import pandas; import numpy; import matplotlib; import scipy; print('全部安装成功')"
+\end{lstlisting}
+\subsection{五、第一个 Python 脚本：读取缪子探测器数据（约 20 分钟）}
+\subsubsection{5.1 数据文件说明}
+\begin{itemize}
+\item 本课程使用缪子探测器采集的真实实验数据。
+\item 文件：低楼层数据SD\_10S.TXT（存放在"示例数据"文件夹中）。
+\item 文件结构：
+\item 第 1-2 行：元数据（硬件阈值等）
+\item 第 3 行：\#\#\#\#\#\#\#\#...（分隔线）
+\item 第 4 行：表头（逗号分隔的列名，如 Time[s],Count[1],adc1,adc2 等）
+\item 第 5 行：\#\#\#\#\#\#\#\#...（分隔线）
+\item 第 6 行起：真正的数据行（空格分隔）
+\end{itemize}
+\subsubsection{5.2 创建第一个脚本}
+\begin{itemize}
+\item 在 VS Code 中新建文件，保存为 my\_first\_muon.py。
+\item 输入以下代码（注意：\#\%\% 是 VS Code 的单元格标记，可以逐段运行，按Shift+Enter）：
+\end{itemize}
+\begin{lstlisting}[language=Python]
+#%%
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+#%%
+
+plt.rcParams['font.sans-serif'] = ['SimHei']
+plt.rcParams['axes.unicode_minus'] = False
+
+file_path = '低楼层数据SD_10S.TXT'
+
+# 步骤 1：提取第 4 行的表头（按逗号分隔）
+
+with open(file_path, 'r', encoding='utf-8') as f:
+    lines = f.readlines()
+    columns = lines[3].strip().split(',')  # 索引 3 = 第 4 行
+
+# 步骤 2：跳过前 5 行，读取数据，手动赋上表头
+
+df = pd.read_csv(file_path, sep=r'\s+', skiprows=5, header=None, names=columns)
+
+df
+
+# 步骤 3：清洗 INF 和 NaN
+
+df.replace(['INF', 'inf'], np.nan, inplace=True)
+df.replace([np.inf, -np.inf], np.nan, inplace=True)
+df.dropna(inplace=True)
+df = df.astype(float)
+
+# 查看数据
+
+print("数据形状（行, 列）：", df.shape)
+print("\n前 5 行：")
+df.head()
+\end{lstlisting}
+
+\subsubsection{5.3 运行脚本}
+\begin{itemize}
+\item 在 VS Code 中，光标放在第一个 \#\%\% 单元格内，按 Shift+Enter 运行当前单元格。
+\item 观察输出：数据有多少行多少列？列名是什么？
+\end{itemize}
+\subsection{六、数据探查：了解缪子数据长什么样（约 15 分钟）}
+\subsubsection{6.1 查看列名和数据类型}
+\begin{lstlisting}[language=Python]
+#%%
+print("所有列名：", df.columns.tolist())
+print("\n数据类型：")
+print(df.dtypes)
+\end{lstlisting}
+
+\subsubsection{6.2 查看统计摘要}
+\begin{lstlisting}[language=Python]
+#%%
+df.describe()
+\end{lstlisting}
+
+\subsubsection{6.3 按列名读取数据}
+\begin{lstlisting}[language=Python]
+#%%
+
+# 读取时间列
+
+df['Time[s]']
+
+# 读取累积计数列
+
+df['Count[1]']
+
+# 读取上层信号幅度
+
+df['adc1']
+
+# 读取下层信号幅度
+
+df['adc2']
+\end{lstlisting}
+
+\subsubsection{6.4 按条件筛选数据}
+\begin{lstlisting}[language=Python]
+#%%
+
+# 筛选 adc1 大于 550 的所有行（高信号幅度事件）
+df[df['adc1'] > 550]
+
+# 筛选累积计数前 100 次的数据
+df[df['Count[1]'] <= 100]
+\end{lstlisting}
+
+\subsection{七、基础绘图：画出缪子数据（约 20 分钟）}
+\subsubsection{7.1 累积计数曲线}
+\begin{lstlisting}[language=Python]
+#%%
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.plot(df['Time[s]'], df['Count[1]'], 'b-', linewidth=0.8)
+ax.set_xlabel('时间 / s', fontsize=13)
+ax.set_ylabel('累积符合计数 / 次', fontsize=13)
+ax.set_title('探测器稳定性：累积计数 vs 时间', fontsize=15)
+ax.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+物理预期：宇宙线到达是随机且恒定的，累积计数应呈直线递增。如果出现弯折，说明设备可能断电或漂移。
+\subsubsection{7.2 信号幅度分布直方图}
+\begin{lstlisting}[language=Python]
+#%%
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+axes[0].hist(df['adc1'], bins=60, alpha=0.8, color='steelblue', edgecolor='black')
+axes[0].set_title('上层信号幅度分布 (adc1)')
+axes[0].set_xlabel('adc1')
+axes[0].set_ylabel('事件数')
+
+axes[1].hist(df['adc2'], bins=60, alpha=0.8, color='orange', edgecolor='black')
+axes[1].set_title('下层信号幅度分布 (adc2)')
+axes[1].set_xlabel('adc2')
+
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python]
+#%%
+
+# 对数据进行优化，去除0-400的数据，仅保留400以上的数据
+
+df_filtered = df[(df['adc1'] > 400) & (df['adc2'] > 400)]
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+axes[0].hist(df_filtered['adc1'], bins=60, alpha=0.8, color='steelblue', edgecolor='black')
+axes[0].set_title('上层信号幅度分布 (adc1)')
+axes[0].set_xlabel('adc1')
+axes[0].set_ylabel('事件数')
+
+axes[1].hist(df_filtered['adc2'], bins=60, alpha=0.8, color='orange', edgecolor='black')
+axes[1].set_title('下层信号幅度分布 (adc2)')
+axes[1].set_xlabel('adc2')
+
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\subsubsection{7.3 计数率随时间变化}
+\begin{lstlisting}[language=Python]
+#%%
+
+# 从 10S 聚合数据中提取瞬时计数率
+
+counts_per_10s = []
+time_centers = []
+for i in range(len(df) - 1):
+    t0 = df['Time[s]'].iloc[i]
+    t1 = df['Time[s]'].iloc[i + 1]
+    c0 = df['Count[1]'].iloc[i]
+    c1 = df['Count[1]'].iloc[i + 1]
+    counts_per_10s.append(c1 - c0)
+    time_centers.append((t0 + t1) / 2)
+
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.plot(time_centers, [c / 10 for c in counts_per_10s], 'b-', alpha=0.7)
+ax.set_xlabel('时间 / s')
+ax.set_ylabel('计数率 / counts/s')
+ax.set_title('瞬时计数率随时间变化')
+ax.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\subsection{八、课堂练习（约 15 分钟）}
+\begin{enumerate}
+\item \textbf{数据筛选}：从缪子数据中筛选出 adc1 大于 580 的所有事件，统计有多少次。
+\item \textbf{画图练习}：画出 adc1 和 adc2 的散点图（adc1 为 X 轴，adc2 为 Y 轴），观察两者是否相关。
+\item \textbf{改参数}：将直方图的 bins 改为 30 和 100，观察图形细节有什么变化。
+\end{enumerate}
+\subsection{九、常见问题与排错}
+{\small
+\begin{tabularx}{\textwidth}{|c|c|X|}
+\hline
+\textbf{问题} & \textbf{原因} & \textbf{解决方法} \\
+\hline
+ModuleNotFoundError & 库未安装 & 在 cmd 中执行 \texttt{pip install pandas numpy matplotlib scipy} \\
+\hline
+FileNotFoundError & 文件路径不对 & 确保 .TXT 文件和 .py 文件在同一文件夹 \\
+\hline
+中文显示为方框 & 缺少中文字体 & 确认 \texttt{plt.rcParams} 设置了 SimHei \\
+\hline
+数据全是 NaN & 表头跳行数不对 & 用文本编辑器打开 .TXT 确认实际表头行数 \\
+\hline
+KeyError: 'Time[s]' & 列名不匹配 & 检查 columns 是否正确提取 \\
+\hline
+\end{tabularx}
+}
+\subsection{十、课后作业}
+\begin{enumerate}
+\item 用自己的语言写一份"Python 环境搭建笔记"，记录安装过程中遇到的问题和解决方法。
+\item 用 Pandas 读取"低楼层数据SD\_10S.TXT"，画出累积计数曲线和 adc1 直方图。
+\item 思考：为什么 adc1 和 adc2 的分布形态相似？（提示：缪子同时穿过上下两层）
+\item 【预告】下一阶段将学习 subplot 多子图和双 Y 轴，为对比不同数据集做准备。
+\end{enumerate}
+\end{document}
+

@@ -1,0 +1,84 @@
+% ============================================================
+% muon-lecture.sty — 缪子探测器课程讲义统一风格包
+% 用法：在文档导言区 \usepackage{muon-lecture}
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{muon-lecture}[2026/06/26 v1.0 Muon Detector Lecture Style]
+
+% ---- CJK + 英文字体 ----
+\RequirePackage[UTF8,heading=true]{ctex}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+\setmainfont{Times New Roman}[BoldFont=Times New Roman Bold, ItalicFont=Times New Roman Italic]
+\setmonofont{Consolas}[BoldFont=Consolas Bold, ItalicFont=Consolas Italic]
+
+% ---- 页面: 上下2.54 左右3.17 ----
+\RequirePackage{geometry}
+\geometry{top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm}
+
+% ---- 1.5倍行距 ----
+\RequirePackage{setspace}
+\setstretch{1.5}
+
+% ---- 页脚页码(六号宋体居中) ----
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyfoot[C]{\zihao{6}\songti\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---- 标题格式 ----
+\ctexset{
+  section/format = \zihao{-4}\heiti\bfseries\raggedright,
+  section/number = {},
+  section/name = {},
+  section/aftername = {},
+  section/beforeskip = 12pt,
+  section/afterskip = 6pt,
+  subsection/format = \zihao{-4}\songti\raggedright,
+  subsection/number = {},
+  subsection/name = {},
+  subsection/aftername = {},
+  subsection/indent = 2\ccwd,
+  subsection/beforeskip = 6pt,
+  subsection/afterskip = 3pt,
+  subsubsection/format = \zihao{-4}\songti\raggedright,
+  subsubsection/number = {},
+  subsubsection/name = {},
+  subsubsection/aftername = {},
+  subsubsection/indent = 2\ccwd,
+  subsubsection/beforeskip = 6pt,
+  subsubsection/afterskip = 3pt,
+}
+
+% ---- 正文默认小四 ----
+\renewcommand\normalsize{\zihao{-4}}
+
+% ---- 代码块（自动换行、边框、灰色背景） ----
+\RequirePackage{listings,xcolor}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true, frame=single,
+  backgroundcolor=\color[gray]{0.96},
+  columns=fullflexible, keepspaces=true,
+  aboveskip=6pt, belowskip=6pt,
+  literate={_}{\_}1,
+}
+
+% ---- 表格自适应宽度 ----
+\RequirePackage{tabularx}
+
+% ---- 图片 ----
+\RequirePackage{graphicx}
+
+% ---- 超链接 ----
+\RequirePackage[bookmarks=true,colorlinks,linkcolor=black]{hyperref}
+\RequirePackage{bookmark}
+
+% ---- 页码切换宏 ----
+\newcommand\frontmatter{\pagenumbering{roman}}
+\newcommand\mainmatter{\pagenumbering{arabic}}
+
+\endinput
